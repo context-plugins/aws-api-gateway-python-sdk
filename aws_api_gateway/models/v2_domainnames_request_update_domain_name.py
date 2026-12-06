@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .apigateway_mutual_tls_authentication_input import (
+    ApigatewayMutualTlsAuthenticationInput,
+    ApigatewayMutualTlsAuthenticationInputDict,
+)
+from .domain_name_configuration import DomainNameConfiguration, DomainNameConfigurationDict
+from .enums.routing_mode import RoutingModeOrStr
+
+
+class V2DomainnamesRequestUpdateDomainName(SdkBaseModel):
+    domain_name_configurations: Optional[list[DomainNameConfiguration]] = Field(
+        default=UNSET, alias="DomainNameConfigurations"
+    )
+    """The domain name configurations."""
+
+    mutual_tls_authentication: Optional[ApigatewayMutualTlsAuthenticationInput] = Field(
+        default=UNSET, alias="MutualTlsAuthentication"
+    )
+    routing_mode: Optional[RoutingModeOrStr] = Field(default=UNSET, alias="RoutingMode")
+    """The routing mode."""
+
+
+class V2DomainnamesRequestUpdateDomainNameDict(TypedDict):
+    domain_name_configurations: NotRequired[list[DomainNameConfigurationDict]]
+    mutual_tls_authentication: NotRequired[ApigatewayMutualTlsAuthenticationInputDict]
+    routing_mode: NotRequired[RoutingModeOrStr]
